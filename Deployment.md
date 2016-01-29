@@ -22,8 +22,17 @@ sudo chgrp dbguru data/$SUBDET/$DATABASE logs/$SUBDET/$DATABASE state/$SUBDET/$D
 ```
 sudo su - dbguru
 
-mkdir dbspool
+SUBDET=gem
+DATABASE=int2r
+mkdir app dbspool work soft logs
 ln -s /home/dbspool/logs dbspool/logs
 ln -s /home/dbspool/state dbspool/state
 ln -s /home/dbspool/data dbspool/spool
+cd app
+wget https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/process.sh
+chmod +x process.sh
+wget https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/gem_int2r.properties
+mv gem_int2r.properties ${SUBDET}_${DATABASE}.properties
+vim ${SUBDET}_${DATABASE}.properties
+wget "`curl https://github.com/valdasraps/cmsdbldr/releases/latest -s -L -I -o /dev/null -w '%{url_effective}'`/cmsdbldr.jar"
 ```
