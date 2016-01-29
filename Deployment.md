@@ -1,21 +1,27 @@
+### Preparation
+```
+# uncomment %wheel line in /etc/sudoers if needed
+sudo useradd dbspool
+sudo gpasswd wheel -a dbspool
+sudo useradd dbguru
+sudo yum install incron
+```
 ### DB Spool
 ```
-sudo useradd dbspool
 sudo su - dbspool
-mkdir -p data/hgee/int2r
-mkdir -p state/hgee/int2r
-mkdir -p logs/hgee/int2r
+
+SUBDET=gem
+DATABASE=int2r
+mkdir -p data/$SUBDET/$DATABASE logs/$SUBDET/$DATABASE state/$SUBDET/$DATABASE
 chmod 775 $HOME
 chmod -R 775 data state logs
-chmod -R 777 data/hgee/int2r
-chmod -R 777 state/hgee/int2r
-chmod -R 777 logs/hgee/int2r
+chmod -R 777 data/$SUBDET/$DATABASE
+sudo chgrp dbguru data/$SUBDET/$DATABASE logs/$SUBDET/$DATABASE state/$SUBDET/$DATABASE
 ```
 ### DB Guru
 ```
-sudo yum install incron
-sudo useradd dbguru
 sudo su - dbguru
+
 mkdir dbspool
 ln -s /home/dbspool/logs dbspool/logs
 ln -s /home/dbspool/state dbspool/state
