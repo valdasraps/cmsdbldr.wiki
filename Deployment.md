@@ -32,6 +32,8 @@ ln -s /home/dbspool/data dbspool/spool
 cd app
 wget https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/process.sh
 chmod +x process.sh
+wget https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/cmsdbldr.sh
+chmod +x cmsdbldr.sh
 wget https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/gem_int2r.properties
 mv gem_int2r.properties ${SUBDET}_${DATABASE}.properties
 vim ${SUBDET}_${DATABASE}.properties
