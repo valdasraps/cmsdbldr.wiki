@@ -37,5 +37,24 @@ vim ${SUBDET}_${DATABASE}.properties
 wget "`curl https://github.com/valdasraps/cmsdbldr/releases/latest -s -L -I -o /dev/null -w '%{url_effective}'`/cmsdbldr.jar"
 incrontab -e
 /home/dbspool/data/${SUBDET}/${DATABASE} IN_CREATE,IN_MOVED_TO /home/dbguru/app/process.sh /home/dbspool/data/${SUBDET}/${DATABASE}/$# >>/home/dbguru/logs/process.log 2>&1
+```
+### Instructions
 
+Copy xml or zip file to spool area
+```
+scp filename.xml username@$MACHINE:/home/dbspool/data/$SUBDET/$DATABASE
+```
+Check state of the job (0 - success, not 0 - error, No such file or directory - pending)
+```
+scp username@$MACHINE:/home/dbspool/state/$SUBDET/$DATABASE/filename.xml /dev/stdout
+```
+Job log
+```
+scp username@$MACHINE:/home/dbspool/logs/$SUBDET/$DATABASE/filename.xml /dev/stdout | less
+```
+Examples:
+```
+scp GEM_TestConditions_DataLoad_Examp1.xml valdo@gem-machine-a:/home/dbspool/data/int2r
+scp valdo@gem-machine-a:/home/dbspool/state/int2r/GEM_TestConditions_DataLoad_Examp1.xml /dev/stdout
+scp valdo@gem-machine-a:/home/dbspool/logs/int2r/GEM_TestConditions_DataLoad_Examp1.xml /dev/stdout | less
 ```
