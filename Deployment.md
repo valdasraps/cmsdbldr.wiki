@@ -5,6 +5,7 @@ sudo useradd dbspool
 sudo gpasswd wheel -a dbspool
 sudo useradd dbguru
 sudo yum install incron
+sudo /sbin/service incrond start
 ```
 ### DB Spool
 ```
