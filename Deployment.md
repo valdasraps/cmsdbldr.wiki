@@ -35,4 +35,7 @@ wget https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/re
 mv gem_int2r.properties ${SUBDET}_${DATABASE}.properties
 vim ${SUBDET}_${DATABASE}.properties
 wget "`curl https://github.com/valdasraps/cmsdbldr/releases/latest -s -L -I -o /dev/null -w '%{url_effective}'`/cmsdbldr.jar"
+incrontab -e
+/home/dbspool/data/${SUBDET}/${DATABASE} IN_CREATE,IN_MOVED_TO /home/dbguru/app/process.sh /home/dbspool/data/${SUBDET}/${DATABASE}/$# >>/home/dbguru/logs/process.log 2>&1
+
 ```
