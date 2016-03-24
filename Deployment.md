@@ -30,14 +30,14 @@ ln -s /home/dbspool/logs dbspool/logs
 ln -s /home/dbspool/state dbspool/state
 ln -s /home/dbspool/data dbspool/spool
 cd app
-wget https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/process.sh
+wget --no-check-certificate https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/process.sh
 chmod +x process.sh
-wget https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/cmsdbldr.sh
+wget --no-check-certificate https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/cmsdbldr.sh
 chmod +x cmsdbldr.sh
-wget https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/gem_int2r.properties
+wget --no-check-certificate https://raw.githubusercontent.com/valdasraps/cmsdbldr/master/src/release/resources/gem_int2r.properties
 mv gem_int2r.properties ${SUBDET}_${DATABASE}.properties
 vim ${SUBDET}_${DATABASE}.properties
-wget "`curl https://github.com/valdasraps/cmsdbldr/releases/latest -s -L -I -o /dev/null -w '%{url_effective}'`/cmsdbldr.jar"
+wget --no-check-certificate "`curl https://github.com/valdasraps/cmsdbldr/releases/latest -s -L -I -o /dev/null -w '%{url_effective}'`/cmsdbldr.jar"
 incrontab -e
 /home/dbspool/data/${SUBDET}/${DATABASE} IN_CREATE,IN_MOVED_TO /home/dbguru/app/process.sh /home/dbspool/data/${SUBDET}/${DATABASE}/$# >>/home/dbguru/logs/process.log 2>&1
 ```
