@@ -12,11 +12,16 @@ sudo yum install oracle-instantclient-tnsnames.ora
 sudo rpm -i cmsdbldr-0.0.7-1.noarch.rpm
 ```
 ### Service maintenance
+Major service operations:
 ```
 sudo /sbin/service cmsdbldr status
 sudo /sbin/service cmsdbldr start
 sudo /sbin/service cmsdbldr restart
 sudo /sbin/service cmsdbldr stop
+```
+Http access point log:
+```
+sudo less /var/cmsdbldr/uwsgi.log
 ```
 ### Service configuration
 Service configuration file is placed in `/opt/cmsdbldr/bin/config.py`, to edit it execute:
