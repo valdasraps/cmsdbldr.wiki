@@ -18,6 +18,12 @@ sudo /sbin/service cmsdbldr start
 sudo /sbin/service cmsdbldr restart
 sudo /sbin/service cmsdbldr stop
 ```
+### Service configuration
+Service configuration file is placed in `/opt/cmsdbldr/bin/config.py`, to edit it execute:
+```
+sudo vim /opt/cmsdbldr/bin/config.py
+```
+The only option so far is the `HTTP_PASSWORD` which is used to check payloads sent via HTTP service.
 ### Detector-database configuration
 Application was installed at `/opt/cmsdbldr`. Repositories maintenance tool is `/opt/cmsdbldr/bin/tool.sh`
 General usage is `/opt/cmsdbldr/bin/tool.sh -a|-r detector database`. I.e. adding gem int2r target detector-database:
@@ -30,6 +36,11 @@ sudo vim /opt/cmsdbldr/properties/gem_int2r.properties
 ```
 `/opt/cmsdbldr/properties` folder keeps all detector-database configuration files named as `[detector]_[database].properties`. You can always refer to the files to make changes. After files were changed please restart the service:
 ```
+sudo /sbin/service cmsdbldr restart
+```
+To remove detector-database configuration just type (configuration file will not be removed):
+```
+sudo /opt/cmsdbldr/bin/tool.sh -r gem int2r
 sudo /sbin/service cmsdbldr restart
 ```
 ### Detecor-dabatase configuration parameters
