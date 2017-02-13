@@ -29,6 +29,10 @@ Service configuration file is placed in `/opt/cmsdbldr/bin/config.py`, to edit i
 sudo vim /opt/cmsdbldr/bin/config.py
 ```
 The only option so far is the `HTTP_PASSWORD` which is used to check payloads sent via HTTP service.
+To find out the password please use
+```
+grep HTTP_PASSWORD /opt/cmsdbldr/bin/config.py
+```
 ### Detector-database configuration
 Application was installed at `/opt/cmsdbldr`. Repositories maintenance tool is `/opt/cmsdbldr/bin/tool.sh`
 General usage is `/opt/cmsdbldr/bin/tool.sh -a|-r detector database`. I.e. adding gem int2r target detector-database:
