@@ -27,6 +27,12 @@ Jobs log (since 0.0.8):
 ```
 sudo less /var/cmsdbldr/jobs.log
 ```
+It lists data file submissions by time points to the location of work folder, i.e.
+```
+2017-02-13 18:15:08.397524	/var/cmsdbldr/work/gem/int2r/ZDCTable_A.xml-WdmiyX
+2017-02-13 18:17:20.316071	/var/cmsdbldr/work/gem/int2r/ZDCTable_A.xml-RoGjxt
+```
+where `/var/cmsdbldr/work/gem/int2r/ZDCTable_A.xml-RoGjxt` is the folder where submitted data file and dbloader logs can be found.
 ### Service configuration
 Service configuration file is placed in `/opt/cmsdbldr/bin/config.py`, to edit it execute:
 ```
