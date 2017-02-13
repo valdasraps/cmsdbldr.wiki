@@ -47,6 +47,7 @@ Below is the list of configuration parameters for `/opt/cmsdbldr/properties/[det
 * iov-core-schema: name of IOV core schema, usually in the form of CMS_[det]_CORE_IOV_MGMNT
 * attribute-core-schema: name of attribute core schema, usually in the form of CMS_[det]_CORE_ATTRIBUTE
 * log-level: logging level, one of (ERROR, WARN, INFO, DEBUG)
+
 #### Example configuration file
 ```
 url=INT2R_LB
