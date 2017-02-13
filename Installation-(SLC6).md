@@ -1,5 +1,10 @@
 ### Get latest RPM
 
+* Go to [https://github.com/valdasraps/cmsdbldr/releases/latest](https://github.com/valdasraps/cmsdbldr/releases/latest)
+* Find and download latest RPM, i.e. cmsdbldr-0.0.7-1.noarch.rpm
+
+### Install prerequisites
+
 ```
-wget `wget -qO- https://api.github.com/repos/valdasraps/cmsdbldr/releases/latest | grep browser_download_url | sed "s/.*\(https.*\.rpm\).*/\1/g"`
+
 ```
