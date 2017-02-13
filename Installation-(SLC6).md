@@ -6,5 +6,5 @@
 ### Install prerequisites
 
 ```
-
+sudo yum install gcc httpd incron java-1.8.0-oracle mod_proxy_uwsgi python-devel
 ```
