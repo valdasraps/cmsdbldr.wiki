@@ -18,7 +18,7 @@ sudo /sbin/service cmsdbldr start
 sudo /sbin/service cmsdbldr restart
 sudo /sbin/service cmsdbldr stop
 ```
-### Configuration of detector-database
+### Detector-database configuration
 Application was installed at `/opt/cmsdbldr`. Repositories maintenance tool is `/opt/cmsdbldr/bin/tool.sh`
 General usage is `/opt/cmsdbldr/bin/tool.sh -a|-r detector database`. I.e. adding gem int2r target detector-database:
 ```
@@ -32,7 +32,33 @@ sudo vim /opt/cmsdbldr/properties/gem_int2r.properties
 ```
 sudo /sbin/service cmsdbldr restart
 ```
-### Configuration parameters
+### Detecor-dabatase configuration parameters
 Below is the list of configuration parameters for `/opt/cmsdbldr/properties/[detector]_[database].properties` files.
+
+* url: target database URL, can be a simple TNS name or full description
+* username: Oracle DB account name to use for loader (writer)
+* password: username password
+* root-part-id: ID of root part, usually 1000
+* condition-core-schema: name of condition core schema, usually in the form of CMS_[det]_CORE_COND
+* condition-ext-schema: name of condition extension schema, usually in the form of CMS_[det]_[detector]_COND
+* construct-core-schema: name of construct core schema, usually in the form of CMS_[det]_CORE_CONSTRUCT
+* construct-ext-schema: name of construct extension schema, usually in the form of CMS_[det]_[detector]_CONSTRUCT
+* managemnt-core-schema: name of management core schema, usually in the form of CMS_[det]_CORE_MANAGEMNT
+* iov-core-schema: name of IOV core schema, usually in the form of CMS_[det]_CORE_IOV_MGMNT
+* attribute-core-schema: name of attribute core schema, usually in the form of CMS_[det]_CORE_ATTRIBUTE
+* log-level: logging level, one of (ERROR, WARN, INFO, DEBUG)
+#### Example configuration file
 ```
+url=INT2R_LB
+username=CMS_CTP_PRTTYPE_CTPPS_WRITER
+password=blablabla
+root-part-id=1000
+condition-core-schema=CMS_CTP_CORE_COND
+condition-ext-schema=CMS_CTP_CTPPS_COND
+construct-core-schema=CMS_CTP_CORE_CONSTRUCT
+construct-ext-schema=CMS_CTP_CTPPS_CONSTRUCT
+managemnt-core-schema=CMS_CTP_CORE_MANAGEMNT
+iov-core-schema=CMS_CTP_CORE_IOV_MGMNT
+attribute-core-schema=CMS_CTP_CORE_ATTRIBUTE
+log-level=INFO
 ```
