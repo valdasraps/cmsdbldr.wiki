@@ -17,6 +17,10 @@ In some closed networks, like p5 might not work.
 ```
 sudo rpm -i cmsdbldr-0.0.8-1.noarch.rpm
 ```
+### Remove application
+```
+sudo rpm -e cmsdbldr
+```
 ### Service maintenance
 Major service operations:
 ```
