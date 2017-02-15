@@ -1,12 +1,18 @@
 ### Get latest RPM
+
 * Go to [https://github.com/valdasraps/cmsdbldr/releases/latest](https://github.com/valdasraps/cmsdbldr/releases/latest)
 * Find and download latest RPM, i.e. cmsdbldr-0.0.7-1.noarch.rpm
+
 ### Install prerequisites
 ```
 sudo yum install gcc httpd incron java-1.8.0-oracle mod_proxy_uwsgi python-devel
+```
+#### If you need standard CERN tnsnames.ora do the following:
+```
 sudo yum --enablerepo=slc6-cernonly update
 sudo yum install oracle-instantclient-tnsnames.ora
 ```
+In some closed networks, like p5 might not work.
 ### Install application
 ```
 sudo rpm -i cmsdbldr-0.0.8-1.noarch.rpm
