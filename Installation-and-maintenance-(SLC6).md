@@ -7,7 +7,7 @@
 ```
 sudo yum install gcc httpd incron java-1.8.0-oracle mod_proxy_uwsgi python-devel
 ```
-#### If you need standard CERN tnsnames.ora do the following:
+Not required but if you need the standard CERN tnsnames.ora do the following
 ```
 sudo yum --enablerepo=slc6-cernonly update
 sudo yum install oracle-instantclient-tnsnames.ora
