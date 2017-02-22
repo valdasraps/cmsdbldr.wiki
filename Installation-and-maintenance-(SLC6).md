@@ -22,12 +22,17 @@ sudo rpm -i cmsdbldr-0.0.8-1.noarch.rpm
 sudo rpm -e cmsdbldr
 ```
 ### Service maintenance
-Major service operations:
+cmsdbldr service operations:
 ```
 sudo /sbin/service cmsdbldr status
 sudo /sbin/service cmsdbldr start
 sudo /sbin/service cmsdbldr restart
 sudo /sbin/service cmsdbldr stop
+```
+incrond and httpd services need to be started too:
+```
+sudo /sbin/service incrond start
+sudo /sbin/service httpd start
 ```
 Http access point log:
 ```
