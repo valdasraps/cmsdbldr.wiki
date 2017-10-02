@@ -7,6 +7,12 @@
 ```
 sudo yum install oracle-instantclient-basic oracle-instantclient-devel oracle-instantclient-tnsnames.ora gcc httpd incron java-1.8.0-oracle mod_proxy_uwsgi python-devel python-virtualenv
 ```
+Enable "Cern Only" repository.
+```
+sudo yum-config-manager --enable cernonly
+sudo yum install oracle-instantclient-tnsnames.ora
+```
+
 ### Install application
 ```
 sudo rpm -i cmsdbldr-0.0.9-1.noarch.rpm
